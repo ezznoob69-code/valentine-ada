@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine Ada?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffe1ea, #fff7fb);
+  }
+
+  .card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    color: #b8174c;
+    margin-bottom: 1.5rem;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  button {
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .yes-btn {
+    background: #b8174c;
+    color: white;
+  }
+
+  .yes-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .no-btn {
+    background: transparent;
+    border: 2px solid #b8174c;
+    color: #b8174c;
+  }
+
+  .popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s;
+  }
+
+  .popup.active {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .popup-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  }
+
+  .popup-content p {
+    color: #5b3c54;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .close-btn {
+    margin-top: 1rem;
+    background: #b8174c;
+    color: white;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine Ada?</h1>
+  <div class="buttons">
+    <button class="yes-btn" onclick="showNote()">Yes</button>
+    <button class="no-btn" id="noBtn">No</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>💌 A Little Note</h2>
+    <p>
+      How I wish you were here beside me in this moment.
+      Sometimes it feels like we’re just two souls
+      moving through the same world again and again,
+      learning, growing, facing our fears —
+      yet somehow always finding each other.
+
+      No matter where life takes us,
+      my heart keeps choosing you.
+
+      I just wish you were here.
+    </p>
+    <button class="close-btn" onclick="closeNote()">Close</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseenter", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 100 - 50;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  function showNote() {
+    document.getElementById("popup").classList.add("active");
+  }
+
+  function closeNote() {
+    document.getElementById("popup").classList.remove("active");
+  }
+</script>
+
+</body>
+</html>
